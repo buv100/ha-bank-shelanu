@@ -35,8 +35,8 @@ jobs:
         run: npm run build
         env:
           GITHUB_ACTIONS: true
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_SUPABASE_URL: https://cndfqwtydyktugrdnpsr.supabase.co
+          VITE_SUPABASE_ANON_KEY: sb_publishable_BXKjioE04d8gLUVbYPjZdg_GuE8gGJB
           VITE_CHAT_API_URL: ${{ secrets.VITE_CHAT_API_URL }}
           VITE_INVEST_CHAT_API_URL: ${{ secrets.VITE_INVEST_CHAT_API_URL }}
 
