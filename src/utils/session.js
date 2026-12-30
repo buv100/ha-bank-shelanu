@@ -297,6 +297,15 @@ export function isSetupComplete() {
  * @returns {Promise<boolean>}
  */
 export async function requireAuth(options = {}) {
+  const currentUserId = getCurrentUserId();
+
+  if (currentUserId && findUserById(currentUserId)) {
+    ensureAccountData(currentUserId);
+    ensureCardsData(currentUserId);
+    startAutoActivity(currentUserId);
+    return true;
+  }
+
   if (isSupabaseConfigured()) {
     const ok = await restoreSupabaseSession();
 
