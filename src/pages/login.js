@@ -12,7 +12,7 @@ import { getDemoBannerMarkup } from '../ui/demoBanner.js';
 import { goToAccountPage, PRIVACY_PAGE, SETUP_PAGE, TERMS_PAGE } from '../ui/navigation.js';
 import { getSiteFooterMarkup } from '../ui/siteFooter.js';
 import { getSkipLinkMarkup } from '../ui/skipLink.js';
-import { completeSupabaseLogin, isSetupComplete, restoreSupabaseSession } from '../utils/session.js';
+import { completeSupabaseLogin, isSetupComplete, loginAs, restoreSupabaseSession } from '../utils/session.js';
 
 /**
  * @returns {string}
@@ -83,6 +83,7 @@ export function getLoginMarkup() {
           <button class="btn btn-primary" type="submit">הרשמה</button>
         </form>
 
+        <button type="button" id="login-demo-btn" class="btn btn-primary">כניסה לדמו בלי הרשמה</button>
         <p class="login-switch">
           <button type="button" id="login-switch-btn" class="login-switch__btn" data-login-mode="signup">
             אין לך חשבון? הרשמה
@@ -132,15 +133,23 @@ function goToApp() {
  * מחבר טפסים ומעביר מחוברים פנימה.
  */
 export function bindLoginEvents() {
-  restoreSupabaseSession().then((ok) => {
-    if (ok) {
-      goToApp();
-    }
-  });
+  if (!window.sessionStorage.getItem('ha-bank-current-user')) {
+    restoreSupabaseSession().then((ok) => {
+      if (ok) {
+        goToApp();
+      }
+    });
+  }
 
   const signinForm = document.getElementById('login-signin-form');
   const signupForm = document.getElementById('login-signup-form');
   const switchBtn = document.getElementById('login-switch-btn');
+  const demoBtn = document.getElementById('login-demo-btn');
+
+  demoBtn?.addEventListener('click', () => {
+    loginAs('user-1');
+    goToAccountPage();
+  });
   const title = document.getElementById('login-title');
   const subtitle = document.getElementById('login-subtitle');
 
